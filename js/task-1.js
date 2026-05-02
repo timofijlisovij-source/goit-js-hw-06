@@ -28,3 +28,28 @@ console.log(customer.getDiscount()); // 0.15
 customer.addOrder(5000, "Steak");
 console.log(customer.getBalance()); // 19750
 console.log(customer.getOrders()); // ["Burger", "Pizza", "Salad", "Steak"]
+
+
+
+class Storage {
+ #items = [];
+ constructor (items) {
+this.#items = items
+ }
+getItems(){
+    return this.#items
+}
+addItem(newItem) {
+    this.#items.push(newItem)
+}
+removeItem(itemRemove) {
+this.#items.splice(this.#items.indexOf(itemRemove), 1)
+
+}
+}
+const storage = new Storage(["Nanitoids", "Prolonger", "Antigravitator"]);
+console.log(storage.getItems()); // ["Nanitoids", "Prolonger", "Antigravitator"]
+storage.addItem("Droid");
+console.log(storage.getItems()); // ["Nanitoids", "Prolonger", "Antigravitator", "Droid"]
+storage.removeItem("Prolonger");
+console.log(storage.getItems()); // ["Nanitoids", "Antigravitator", "Droid"]
